@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星渊远航 · Starfarer Voyage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1280" height="720"></canvas>
+
+  <header id="hud-top">
+    <div class="ship-id">拾星号 <span>SX-07 · 烛龙星系</span></div>
+    <div class="meters">
+      <div class="meter"><label>燃料</label><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-text">100 / 100</span></div>
+      <div class="meter"><label>能量</label><div class="bar"><div id="energy-bar" class="fill energy"></div></div><span id="energy-text">100 / 100</span></div>
+      <div class="meter"><label>船体</label><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-text">100 / 100</span></div>
+    </div>
+    <div class="stash">
+      <div>矿石 <b id="ore-text">0</b></div>
+      <div>数据 <b id="data-text">0</b></div>
+      <div>遗物 <b id="relic-text">0 / 3</b></div>
+      <div id="sol-text">第 1 / 12 天</div>
+      <div>得分 <b id="score-text">0</b></div>
+    </div>
+  </header>
+
+  <aside id="objectives">
+    <h2>任务清单</h2>
+    <ul id="objectives-list"></ul>
+    <div id="speed-text">航速 0</div>
+  </aside>
+
+  <aside id="log-panel">
+    <h2>发现日志</h2>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <div id="prompt"></div>
+  <div id="banner"></div>
+
+  <footer id="hints">WASD / 方向键推进 · S 制动 · Q 或空格或点击扫描 · 靠近目标按住 E 勘测 · 滚轮缩放 · P 暂停 · M 静音</footer>
+  <button id="mute-button" type="button">🔊 音效开 (M)</button>
+
+  <div id="start-screen" class="overlay">
+    <div class="panel">
+      <h1 id="game-title">星渊远航</h1>
+      <p id="game-subtitle"></p>
+      <p id="game-brief"></p>
+      <p id="game-controls"></p>
+      <button id="start-button" type="button">出港勘测</button>
+      <p class="fine">原创游戏 · 离线可玩 · 无网络请求</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="end-title">任务完成</h1>
+      <ul id="end-stats"></ul>
+      <button id="restart-button" type="button">再来一局 (R)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
